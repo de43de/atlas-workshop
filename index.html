@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18231e">
+  <title>舆图志 · 世界地图绘制器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" data-icon="compass"></div>
+        <div class="brand-copy">
+          <strong>舆图志</strong>
+          <span>ATLAS WORKSHOP</span>
+        </div>
+      </div>
+
+      <span class="top-sep"></span>
+
+      <div class="doc-block">
+        <div class="doc-title-line">
+          <input id="docTitle" class="doc-title" value="艾瑟兰大陆" maxlength="48"
+                 spellcheck="false" aria-label="地图标题">
+          <span id="saveDot" class="save-dot" title="正在自动保存"></span>
+        </div>
+        <div class="doc-sub">
+          <span id="docStats">2400 × 1500 · 5 个图层</span>
+          <span class="tiny-sep">·</span>
+          <span id="saveState">本地自动保存</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="action-group">
+          <button id="undoBtn" class="icon-btn" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>
+            <span data-icon="undo"></span>
+          </button>
+          <button id="redoBtn" class="icon-btn" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>
+            <span data-icon="redo"></span>
+          </button>
+        </div>
+        <span class="top-sep short"></span>
+        <div class="action-group">
+          <button id="newBtn" class="icon-btn" title="新建空白地图" aria-label="新建">
+            <span data-icon="file-plus"></span>
+          </button>
+          <button id="importBtn" class="icon-btn" title="导入工程 (.json)" aria-label="导入工程">
+            <span data-icon="upload"></span>
+          </button>
+          <button id="saveProjectBtn" class="icon-btn" title="下载工程文件 (Ctrl+S)" aria-label="保存工程">
+            <span data-icon="save"></span>
+          </button>
+        </div>
+        <button id="exportBtn" class="primary-btn">
+          <span data-icon="image"></span>
+          <span>导出图片</span>
+        </button>
+        <button id="helpBtn" class="icon-btn" title="使用指南 (?)" aria-label="使用指南">
+          <span data-icon="help"></span>
+        </button>
+        <button id="sidebarToggle" class="icon-btn sidebar-toggle" title="图层面板" aria-label="打开图层面板">
+          <span data-icon="layers"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav id="toolRail" class="toolrail" aria-label="绘制工具"></nav>
+
+      <main id="stage" class="stage" data-tool="brush">
+        <canvas id="mapCanvas" class="map-canvas view"></canvas>
+        <canvas id="overlayCanvas" class="map-canvas overlay"></canvas>
+
+        <div id="toolOptions" class="tool-options"></div>
+
+        <div class="zoom-hud canvas-hud">
+          <button id="zoomOut" class="hud-btn" title="缩小" aria-label="缩小">
+            <span data-icon="minus"></span>
+          </button>
+          <button id="zoomValue" class="zoom-value" title="点击适应画布">100%</button>
+          <button id="zoomIn" class="hud-btn" title="放大" aria-label="放大">
+            <span data-icon="plus"></span>
+          </button>
+          <span class="hud-sep"></span>
+          <button id="fitBtn" class="hud-btn" title="适应画布" aria-label="适应画布">
+            <span data-icon="fit"></span>
+          </button>
+        </div>
+
+        <div id="mapReadout" class="map-readout canvas-hud" aria-hidden="true">
+          <span class="coordinate-mark" data-icon="crosshair"></span>
+          <span id="readoutText">世界舆图 · 手绘稿</span>
+        </div>
+
+        <div id="toolHint" class="tool-hint"></div>
+        <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+        <div id="inlineEditor" class="inline-editor" hidden>
+          <div id="inlineLabel" class="inline-label">添加地名</div>
+          <input id="inlineInput" type="text" maxlength="60" autocomplete="off" spellcheck="false"
+                 placeholder="写下名称…">
+          <div class="inline-hint"><kbd>Enter</kbd> 确认 <span>·</span> <kbd>Esc</kbd> 取消</div>
+        </div>
+
+        <div id="loading" class="loading-screen">
+          <div class="loading-mark" data-icon="compass"></div>
+          <div class="loading-title">舆图志</div>
+          <div class="loading-sub">正在铺开羊皮纸…</div>
+        </div>
+      </main>
+
+      <aside id="sidebar" class="sidebar">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">LAYER STACK</div>
+            <h2>图层面板</h2>
+          </div>
+          <button id="addLayerBtn" class="add-layer-btn">
+            <span data-icon="plus"></span>
+            <span>图层</span>
+          </button>
+        </div>
+
+        <div id="layerList" class="layer-list" role="list"></div>
+        <div id="layerProps" class="layer-props"></div>
+
+        <section class="map-settings">
+          <div class="section-head">
+            <span>底图与装饰</span>
+            <span class="section-mark">BASE MAP</span>
+          </div>
+
+          <div id="themeRow" class="theme-row" role="group" aria-label="底图风格">
+            <button class="theme-btn is-active" data-theme="moss" title="苔海青">
+              <span class="theme-swatch swatch-moss"></span>
+              <span>苔海青</span>
+            </button>
+            <button class="theme-btn" data-theme="parchment" title="古羊皮">
+              <span class="theme-swatch swatch-parchment"></span>
+              <span>古羊皮</span>
+            </button>
+            <button class="theme-btn" data-theme="mist" title="晨雾蓝">
+              <span class="theme-swatch swatch-mist"></span>
+              <span>晨雾蓝</span>
+            </button>
+          </div>
+
+          <div class="switch-list">
+            <label class="switch-row">
+              <span class="switch-text"><span data-icon="grid"></span>经纬网格</span>
+              <input type="checkbox" id="gridToggle" checked>
+              <span class="switch"></span>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><span data-icon="frame"></span>装饰边框</span>
+              <input type="checkbox" id="frameToggle" checked>
+              <span class="switch"></span>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><span data-icon="compass"></span>罗盘与比例尺</span>
+              <input type="checkbox" id="compassToggle" checked>
+              <span class="switch"></span>
+            </label>
+          </div>
+        </section>
+
+        <div class="sidebar-foot">
+          <span>双击图层名称可重命名</span>
+          <span id="layerCount">5 层</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="layerPopover" class="popover" hidden></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-ornament"><span></span><i data-icon="compass"></i><span></span></div>
+      <h3 id="modalTitle">标题</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <input id="importInput" type="file" accept=".json,application/json" hidden>
+  <script src="js/icons.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
