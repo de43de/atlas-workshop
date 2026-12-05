@@ -1,6 +1,6 @@
 /* ============================================================
-   舆图志 · Atlas Workshop
-   A local-first, layer-based world map studio.
+   Atlas Studio
+   A local-first, layer-based world map editor.
    ============================================================ */
 (function () {
   'use strict';
@@ -13,41 +13,42 @@
 
   const THEMES = {
     moss: {
-      name: '苔海青',
-      ocean: ['#a6baae', '#899f94', '#6d8478'],
-      washLight: '#cbd8ca',
-      washWarm: '#aeb394',
-      ink: '#3e4a3f',
-      grain: '#2e3b32'
+      name: '冷灰',
+      ocean: ['#dde7eb', '#c7d5dc', '#a9bdc7'],
+      washLight: '#edf2f4',
+      washWarm: '#d1dadd',
+      ink: '#3c4f59',
+      grain: '#6d7f88'
     },
     parchment: {
-      name: '古羊皮',
-      ocean: ['#cbbd9d', '#b6a584', '#9b8868'],
-      washLight: '#ded2b4',
-      washWarm: '#c4ad82',
-      ink: '#514836',
-      grain: '#463c2c'
+      name: '浅白',
+      ocean: ['#eef1f2', '#dfe6e9', '#c6d3d8'],
+      washLight: '#f5f7f7',
+      washWarm: '#d9e1e4',
+      ink: '#4a5a61',
+      grain: '#7e8d93'
     },
     mist: {
-      name: '晨雾蓝',
-      ocean: ['#b1c2cc', '#94a8b4', '#758b98'],
-      washLight: '#d1dadd',
-      washWarm: '#aeb9b6',
-      ink: '#3b4b53',
-      grain: '#2d3d46'
+      name: '海蓝',
+      ocean: ['#d1e5eb', '#b3d2dc', '#8db7c4'],
+      washLight: '#eaf2f4',
+      washWarm: '#c3d9df',
+      ink: '#314b57',
+      grain: '#5f7f8e'
     }
   };
 
   const FONT_STACKS = {
-    kai: '"STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "Noto Serif SC", serif',
-    serif: 'Georgia, "Songti SC", "SimSun", "Noto Serif SC", serif',
-    sans: '"Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+    sans: '"Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif',
+    serif: 'Georgia, "Times New Roman", "Songti SC", "SimSun", serif',
+    mono: '"Cascadia Mono", "SFMono-Regular", Consolas, monospace',
+    kai: '"STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif'
   };
 
   const FONT_OPTIONS = [
-    { value: 'kai', label: '楷体' },
+    { value: 'sans', label: '无衬线' },
     { value: 'serif', label: '衬线' },
-    { value: 'sans', label: '无衬线' }
+    { value: 'mono', label: '等宽' }
   ];
 
   const BLEND_OPTIONS = [
@@ -76,7 +77,7 @@
     mountain: { name: '山脉', icon: 'mountain', shortcut: 'M', sub: '山脊与峰峦' },
     forest: { name: '森林', icon: 'tree', shortcut: 'F', sub: '林海与树丛' },
     city: { name: '城邦', icon: 'city', shortcut: 'C', sub: '城邦与港口' },
-    text: { name: '标注', icon: 'text', shortcut: 'T', sub: '地名与手记' }
+    text: { name: '标注', icon: 'text', shortcut: 'T', sub: '地名与注释' }
   };
 
   const LAYER_PRESETS = [
@@ -84,8 +85,8 @@
     { key: 'vegetation', name: '森林与植被', label: '植被图层', icon: 'tree', desc: '林海、草原与绿意', blend: 'normal' },
     { key: 'water', name: '河湖与水系', label: '水系图层', icon: 'river', desc: '河流、湖泊与海流', blend: 'normal' },
     { key: 'human', name: '城邦与航路', label: '人文图层', icon: 'city', desc: '城邦、道路与航线', blend: 'normal' },
-    { key: 'label', name: '地名标注', label: '标注图层', icon: 'text', desc: '地名、图例与手记', blend: 'normal' },
-    { key: 'blank', name: '自由图层', label: '自由图层', icon: 'layers', desc: '一张空白的手绘层', blend: 'normal' }
+    { key: 'label', name: '地名标注', label: '标注图层', icon: 'text', desc: '地名、图例与注释', blend: 'normal' },
+    { key: 'blank', name: '自由图层', label: '自由图层', icon: 'layers', desc: '一张空白图层', blend: 'normal' }
   ];
 
   const TYPE_LABELS = {
@@ -100,22 +101,22 @@
   };
 
   const PALETTES = {
-    ink: ['#344039', '#586750', '#8b7052', '#9a624b', '#687f7f'],
-    land: ['#e5d6b5', '#dcc9a2', '#c8ad7e', '#a9c0b9', '#d9c8b0'],
-    water: ['#6c8c8e', '#7fa0a2', '#537578', '#91aaa5'],
-    forest: ['#5c7258', '#6d8060', '#4e654f', '#87936a'],
-    city: ['#3c473d', '#6d5843', '#7c4e43', '#547577']
+    ink: ['#33424b', '#51626a', '#8a7a68', '#9c665a', '#5e8494'],
+    land: ['#e8e8e1', '#dedfd7', '#d3d8d1', '#b8d2d8', '#e2ddce'],
+    water: ['#4f8fa5', '#6ba3b5', '#3f7488', '#8fbfca'],
+    forest: ['#627a68', '#768c73', '#50685a', '#8a9a7c'],
+    city: ['#33424b', '#6d6659', '#7a5a52', '#4f6d79']
   };
 
   const DEFAULT_TOOL_SETTINGS = {
-    brush: { color: '#6f7d64', size: 38, opacity: 0.72, hardness: 0.18 },
+    brush: { color: '#516d78', size: 38, opacity: 0.72, hardness: 0.18 },
     eraser: { size: 48, opacity: 1, hardness: 0.38 },
-    shape: { fill: '#e5d6b5', stroke: '#55604f', strokeWidth: 2.6, opacity: 1 },
-    river: { color: '#6c8c8e', width: 7, opacity: 0.9 },
-    mountain: { color: '#46503f', size: 26, opacity: 0.9 },
-    forest: { color: '#5c7258', size: 13, opacity: 0.85 },
-    city: { style: 'city', size: 18, color: '#3c473d' },
-    text: { size: 24, color: '#3f4a3e', font: 'kai', letterSpacing: 2 }
+    shape: { fill: '#e8e8e1', stroke: '#465a62', strokeWidth: 2.6, opacity: 1 },
+    river: { color: '#4f8fa5', width: 7, opacity: 0.9 },
+    mountain: { color: '#3f5159', size: 26, opacity: 0.9 },
+    forest: { color: '#627a68', size: 13, opacity: 0.85 },
+    city: { style: 'city', size: 18, color: '#33424b' },
+    text: { size: 24, color: '#33424b', font: 'sans', letterSpacing: 0 }
   };
 
   const CITY_STYLES = [
@@ -152,6 +153,8 @@
     helpBtn: $('#helpBtn'),
     sidebarToggle: $('#sidebarToggle'),
     sidebar: $('#sidebar'),
+    menubar: $('#menubar'),
+    menuPopover: $('#menuPopover'),
     layerList: $('#layerList'),
     layerProps: $('#layerProps'),
     layerCount: $('#layerCount'),
@@ -176,7 +179,8 @@
     modalBackdrop: $('#modalBackdrop'),
     modalTitle: $('#modalTitle'),
     modalBody: $('#modalBody'),
-    modalActions: $('#modalActions')
+    modalActions: $('#modalActions'),
+    modalClose: $('#modalClose')
   };
 
   const mapCtx = dom.mapCanvas.getContext('2d');
@@ -200,6 +204,8 @@
   let modalSession = null;
   let hoverPoint = null;
   let spaceDown = false;
+  let openMenuKey = null;
+  let activeSidebarTab = 'layers';
   let isInitializing = true;
   let isDirty = false;
   let autosaveTimer = null;
@@ -406,8 +412,8 @@
       if (!points.length) return null;
       return Object.assign(base, {
         points: points,
-        fill: raw.fill == null ? null : sanitizeColor(raw.fill, '#e5d6b5'),
-        stroke: raw.stroke == null ? null : sanitizeColor(raw.stroke, '#55604f'),
+        fill: raw.fill == null ? null : sanitizeColor(raw.fill, '#e8e8e1'),
+        stroke: raw.stroke == null ? null : sanitizeColor(raw.stroke, '#465a62'),
         strokeWidth: clamp(num(raw.strokeWidth, 2.6), 0, 30),
         opacity: opacity,
         texture: raw.texture !== false,
@@ -424,7 +430,7 @@
       if (!points.length) return null;
       return Object.assign(base, {
         points: points,
-        color: type === 'erase' ? '#000000' : sanitizeColor(raw.color, '#6f7d64'),
+        color: type === 'erase' ? '#000000' : sanitizeColor(raw.color, '#516d78'),
         size: clamp(num(raw.size, 38), 2, 320),
         opacity: opacity,
         hardness: clamp(num(raw.hardness, 0.2), 0, 1)
@@ -452,7 +458,7 @@
       return Object.assign(base, {
         stampType: stampType,
         items: items,
-        color: sanitizeColor(raw.color, stampType === 'tree' ? '#5c7258' : '#46503f'),
+        color: sanitizeColor(raw.color, stampType === 'tree' ? '#627a68' : '#3f5159'),
         opacity: opacity
       });
     }
@@ -464,7 +470,7 @@
         return Object.assign(base, {
           points: points,
           width: clamp(num(raw.width, 7), 1, 80),
-          color: sanitizeColor(raw.color, '#6c8c8e'),
+          color: sanitizeColor(raw.color, '#4f8fa5'),
           opacity: opacity
         });
       }
@@ -476,7 +482,7 @@
       return Object.assign(base, {
         points: points,
         width: clamp(num(raw.width, 2), 0.5, 30),
-        color: sanitizeColor(raw.color, '#7f684c'),
+        color: sanitizeColor(raw.color, '#7d7465'),
         opacity: opacity,
         dash: dash
       });
@@ -493,9 +499,9 @@
         x: clamp(x, 0, W),
         y: clamp(y, 0, H),
         size: clamp(num(raw.size, 24), 5, 200),
-        color: sanitizeColor(raw.color, '#3f4a3e'),
+        color: sanitizeColor(raw.color, '#33424b'),
         opacity: opacity,
-        font: ['kai', 'serif', 'sans'].indexOf(raw.font) >= 0 ? raw.font : 'kai',
+        font: ['kai', 'serif', 'sans', 'mono'].indexOf(raw.font) >= 0 ? raw.font : 'sans',
         align: ['left', 'center', 'right'].indexOf(raw.align) >= 0 ? raw.align : 'center',
         letterSpacing: clamp(num(raw.letterSpacing, 0), -5, 40),
         rotation: clamp(num(raw.rotation, 0), -180, 180),
@@ -513,7 +519,7 @@
         y: clamp(y, 0, H),
         size: clamp(num(raw.size, 18), 4, 90),
         style: ['city', 'port', 'capital', 'ruin'].indexOf(raw.style) >= 0 ? raw.style : 'city',
-        color: sanitizeColor(raw.color, '#3c473d'),
+        color: sanitizeColor(raw.color, '#33424b'),
         opacity: opacity,
         labelSize: clamp(num(raw.labelSize, 19), 7, 60),
         labelSide: ['right', 'left', 'above', 'below'].indexOf(raw.labelSide) >= 0 ? raw.labelSide : 'right'
@@ -681,14 +687,14 @@
     c.height = 180;
     const ctx = c.getContext('2d');
     const rng = mulberry32(443);
-    for (let i = 0; i < 780; i++) {
-      const alpha = 0.02 + rng() * 0.075;
-      ctx.fillStyle = rgba('#5d5540', alpha);
-      const size = rng() < 0.83 ? 1 : 1 + rng() * 1.5;
+    for (let i = 0; i < 600; i++) {
+      const alpha = 0.015 + rng() * 0.045;
+      ctx.fillStyle = rgba('#43545c', alpha);
+      const size = rng() < 0.86 ? 1 : 1.4;
       ctx.fillRect(rng() * 180, rng() * 180, size, size);
     }
-    for (let i = 0; i < 26; i++) {
-      ctx.strokeStyle = rgba('#6d624a', 0.035 + rng() * 0.035);
+    for (let i = 0; i < 20; i++) {
+      ctx.strokeStyle = rgba('#43545c', 0.02 + rng() * 0.025);
       ctx.lineWidth = 0.6;
       const x = rng() * 180;
       const y = rng() * 180;
@@ -842,9 +848,9 @@
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     if (obj.glow && obj.stroke && obj.strokeWidth > 0) {
-      ctx.globalAlpha = obj.opacity * 0.44;
-      ctx.strokeStyle = 'rgba(247,241,223,0.82)';
-      ctx.lineWidth = Math.max(11, obj.strokeWidth + 16);
+      ctx.globalAlpha = obj.opacity * 0.38;
+      ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+      ctx.lineWidth = Math.max(10, obj.strokeWidth + 14);
       ctx.stroke(path);
       ctx.globalAlpha = obj.opacity;
     }
@@ -866,8 +872,8 @@
         // A soft inner coastal band gives the land a little depth.
         ctx.save();
         ctx.clip(path);
-        ctx.globalAlpha = obj.opacity * 0.16;
-        ctx.strokeStyle = '#6f654f';
+        ctx.globalAlpha = obj.opacity * 0.11;
+        ctx.strokeStyle = '#526872';
         ctx.lineWidth = 22;
         ctx.stroke(path);
         ctx.restore();
@@ -1144,7 +1150,7 @@
 
   function drawCityLabel(ctx, obj) {
     if (!obj.name) return;
-    const font = '600 ' + obj.labelSize + 'px ' + FONT_STACKS.kai;
+    const font = '600 ' + obj.labelSize + 'px ' + FONT_STACKS.sans;
     const layout = cityLabelLayout(obj);
     ctx.save();
     ctx.globalAlpha = obj.opacity;
@@ -1271,7 +1277,7 @@
     const opts = options || {};
     const spacing = opts.spacing || 0;
     const align = opts.align || 'left';
-    const font = opts.font || ('24px ' + FONT_STACKS.kai);
+    const font = opts.font || ('24px ' + FONT_STACKS.sans);
     const color = opts.color || '#3f4a3e';
     const halo = opts.halo == null ? 'rgba(242,235,218,0.58)' : opts.halo;
     const haloWidth = opts.haloWidth == null ? 3 : opts.haloWidth;
@@ -1307,7 +1313,7 @@
 
   function drawTextObject(ctx, obj) {
     if (!obj.text) return;
-    const family = FONT_STACKS[obj.font] || FONT_STACKS.kai;
+    const family = FONT_STACKS[obj.font] || FONT_STACKS.sans;
     const font = (obj.italic ? 'italic ' : '') + '600 ' + obj.size + 'px ' + family;
     ctx.save();
     ctx.globalAlpha = obj.opacity;
@@ -1367,144 +1373,53 @@
 
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, theme.ocean[0]);
-    grad.addColorStop(0.56, theme.ocean[1]);
+    grad.addColorStop(0.58, theme.ocean[1]);
     grad.addColorStop(1, theme.ocean[2]);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Warm light and large, slow washes.
-    const light = ctx.createRadialGradient(W * 0.47, H * 0.35, 40, W * 0.47, H * 0.35, W * 0.68);
-    light.addColorStop(0, 'rgba(255, 249, 232, 0.22)');
-    light.addColorStop(0.6, 'rgba(255, 249, 232, 0.03)');
-    light.addColorStop(1, 'rgba(30, 39, 30, 0.16)');
+    const light = ctx.createRadialGradient(W * 0.48, H * 0.38, 40, W * 0.48, H * 0.38, W * 0.66);
+    light.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
+    light.addColorStop(0.6, 'rgba(255, 255, 255, 0.025)');
+    light.addColorStop(1, 'rgba(21, 38, 49, 0.1)');
     ctx.fillStyle = light;
     ctx.fillRect(0, 0, W, H);
 
-    const rng = mulberry32(baseSeed);
+    // A fine technical dot matrix gives the ocean depth without texture noise.
     ctx.save();
-    ctx.globalCompositeOperation = 'soft-light';
-    ctx.filter = 'blur(42px)';
-    for (let i = 0; i < 18; i++) {
-      ctx.globalAlpha = 0.045 + rng() * 0.07;
-      ctx.fillStyle = i % 2 ? theme.washWarm : theme.washLight;
-      const x = rng() * W;
-      const y = rng() * H;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 100 + rng() * 380, 50 + rng() * 220, rng() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Faint current bands.
-    ctx.save();
-    ctx.strokeStyle = rgba(theme.ink, 0.085);
-    ctx.lineWidth = 1.1;
-    ctx.lineCap = 'round';
-    for (let i = 0; i < 15; i++) {
-      const y0 = 50 + i * 100 + rng() * 34;
-      ctx.beginPath();
-      for (let x = -40; x <= W + 40; x += 80) {
-        const yy = y0 + Math.sin(x * 0.0045 + i * 1.8) * (10 + rng() * 7) + Math.sin(x * 0.012 + i) * 3;
-        if (x === -40) ctx.moveTo(x, yy);
-        else ctx.lineTo(x, yy);
+    ctx.fillStyle = rgba(theme.ink, 0.07);
+    for (let x = 22; x < W; x += 34) {
+      for (let y = 22; y < H; y += 34) {
+        ctx.fillRect(x, y, 1, 1);
       }
-      ctx.stroke();
     }
     ctx.restore();
 
-    // Hundreds of tiny wave accents, hidden by the land later.
-    ctx.save();
-    ctx.strokeStyle = rgba(theme.ink, 0.11);
-    ctx.lineWidth = 0.9;
-    ctx.lineCap = 'round';
-    const waveRng = mulberry32(93411);
-    for (let i = 0; i < 620; i++) {
-      const x = waveRng() * W;
-      const y = waveRng() * H;
-      const w = 5 + waveRng() * 12;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(x + w * 0.28, y - 2.2, x + w * 0.55, y);
-      ctx.quadraticCurveTo(x + w * 0.78, y + 2, x + w, y);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Faint rhumb lines radiate from the compass; land painted above hides them.
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(38, 38, W - 76, H - 76);
-    ctx.clip();
-    ctx.strokeStyle = rgba(theme.ink, 0.055);
-    ctx.lineWidth = 0.8;
-    const roseX = W - 172;
-    const roseY = H - 168;
-    for (let i = 0; i < 24; i++) {
-      const angle = (i * Math.PI) / 12 + 0.12;
-      ctx.beginPath();
-      ctx.moveTo(roseX, roseY);
-      ctx.lineTo(roseX + Math.cos(angle) * 3200, roseY + Math.sin(angle) * 3200);
-      ctx.stroke();
-    }
-    ctx.strokeStyle = rgba(theme.ink, 0.05);
-    [320, 620, 920].forEach(function (radius) {
-      ctx.beginPath();
-      ctx.arc(roseX, roseY, radius, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    // Paper grain.
-    ctx.save();
-    ctx.fillStyle = getGrainPattern(theme);
-    ctx.globalAlpha = 0.95;
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
-
-    // Vignette.
-    const vignette = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.24, W * 0.5, H * 0.48, Math.max(W, H) * 0.72);
-    vignette.addColorStop(0, 'rgba(18,24,18,0)');
-    vignette.addColorStop(0.72, 'rgba(24,31,23,0.045)');
-    vignette.addColorStop(1, 'rgba(18,25,18,0.27)');
+    const vignette = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.26, W * 0.5, H * 0.48, Math.max(W, H) * 0.74);
+    vignette.addColorStop(0, 'rgba(20, 38, 49, 0)');
+    vignette.addColorStop(0.75, 'rgba(20, 38, 49, 0.025)');
+    vignette.addColorStop(1, 'rgba(20, 38, 49, 0.12)');
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, W, H);
+    baseSeed++;
   }
 
   function drawGrid(ctx) {
     if (!docState.settings.grid) return;
     const theme = currentTheme();
     ctx.save();
-    ctx.strokeStyle = rgba(theme.ink, 0.11);
-    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = rgba(theme.ink, 0.12);
+    ctx.lineWidth = 0.8;
     for (let x = 300; x < W; x += 300) {
       ctx.beginPath();
-      ctx.moveTo(x, 38);
-      ctx.lineTo(x, H - 38);
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
       ctx.stroke();
     }
     for (let y = 300; y < H; y += 300) {
       ctx.beginPath();
-      ctx.moveTo(38, y);
-      ctx.lineTo(W - 38, y);
-      ctx.stroke();
-    }
-    // fine tick marks at the inner border
-    ctx.strokeStyle = rgba(theme.ink, 0.2);
-    ctx.lineWidth = 1;
-    for (let x = 300; x < W; x += 300) {
-      ctx.beginPath();
-      ctx.moveTo(x, 38);
-      ctx.lineTo(x, 46);
-      ctx.moveTo(x, H - 38);
-      ctx.lineTo(x, H - 46);
-      ctx.stroke();
-    }
-    for (let y = 300; y < H; y += 300) {
-      ctx.beginPath();
-      ctx.moveTo(38, y);
-      ctx.lineTo(46, y);
-      ctx.moveTo(W - 38, y);
-      ctx.lineTo(W - 46, y);
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
       ctx.stroke();
     }
     ctx.restore();
@@ -1513,71 +1428,44 @@
   function drawCartouche(ctx) {
     const theme = currentTheme();
     const ink = theme.ink;
-    const x = 76;
-    const top = 96;
+    const x = 66;
+    const top = 80;
     const title = (docState.title || '未命名世界').slice(0, 48);
 
     ctx.save();
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
 
-    // small index line
-    ctx.strokeStyle = rgba(ink, 0.46);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x, top);
-    ctx.lineTo(x + 34, top);
-    ctx.stroke();
-    ctx.save();
-    ctx.translate(x + 44, top);
-    ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = rgba(ink, 0.55);
-    ctx.fillRect(-2.2, -2.2, 4.4, 4.4);
-    ctx.restore();
-
-    drawTrackedText(ctx, '世 界 舆 图', x + 57, top + 4, {
-      font: '600 12px ' + FONT_STACKS.serif,
-      color: rgba(ink, 0.82),
-      spacing: 2.8,
+    ctx.fillStyle = '#2d8cff';
+    ctx.fillRect(x, top, 30, 3);
+    drawTrackedText(ctx, 'WORLD MAP', x + 39, top + 4, {
+      font: '600 10px ' + FONT_STACKS.sans,
+      color: rgba(ink, 0.56),
+      spacing: 1.6,
       halo: null,
       haloWidth: 0
     });
 
-    let size = 68;
-    ctx.font = '600 ' + size + 'px ' + FONT_STACKS.kai;
-    const maxWidth = 500;
-    while (size > 30 && measureTrackedText(ctx, title, 1.8) > maxWidth) {
+    let size = 56;
+    ctx.font = '600 ' + size + 'px ' + FONT_STACKS.sans;
+    const maxWidth = 530;
+    while (size > 26 && measureTrackedText(ctx, title, 0.4) > maxWidth) {
       size -= 2;
-      ctx.font = '600 ' + size + 'px ' + FONT_STACKS.kai;
+      ctx.font = '600 ' + size + 'px ' + FONT_STACKS.sans;
     }
-    const titleY = top + 78;
-    const width = measureTrackedText(ctx, title, 1.8);
+    const titleY = top + 64;
     drawTrackedText(ctx, title, x, titleY, {
-      font: '600 ' + size + 'px ' + FONT_STACKS.kai,
-      color: rgba(ink, 1),
-      spacing: 1.8,
-      halo: 'rgba(246,240,224,0.56)',
-      haloWidth: Math.max(3, size * 0.075)
+      font: '600 ' + size + 'px ' + FONT_STACKS.sans,
+      color: rgba(ink, 0.98),
+      spacing: 0.4,
+      halo: 'rgba(255,255,255,0.36)',
+      haloWidth: Math.max(1.5, size * 0.04)
     });
 
-    // ornamented underline
-    ctx.strokeStyle = rgba(ink, 0.48);
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(x, titleY + 20);
-    ctx.lineTo(x + width + 12, titleY + 20);
-    ctx.stroke();
-    ctx.save();
-    ctx.translate(x + width + 22, titleY + 20);
-    ctx.rotate(Math.PI / 4);
-    ctx.strokeStyle = rgba(ink, 0.58);
-    ctx.strokeRect(-2.6, -2.6, 5.2, 5.2);
-    ctx.restore();
-
-    drawTrackedText(ctx, 'A HAND-DRAWN WORLD ATLAS', x + 1, titleY + 44, {
-      font: 'italic 500 13px ' + FONT_STACKS.serif,
-      color: rgba(ink, 0.64),
-      spacing: 3.8,
+    drawTrackedText(ctx, 'ATLAS STUDIO   /   2400 × 1500 PX', x, titleY + 24, {
+      font: '500 10px ' + FONT_STACKS.mono,
+      color: rgba(ink, 0.48),
+      spacing: 0.8,
       halo: null,
       haloWidth: 0
     });
@@ -1587,124 +1475,74 @@
   function drawScaleBar(ctx) {
     const theme = currentTheme();
     const ink = theme.ink;
-    const x = W - 334;
-    const y = 108;
-    const barWidth = 236;
+    const x = W - 330;
+    const y = 106;
+    const barWidth = 208;
     const segment = barWidth / 4;
-    const height = 7;
+    const height = 5;
     ctx.save();
-    ctx.font = '600 13px ' + FONT_STACKS.sans;
-    ctx.fillStyle = rgba(ink, 0.76);
+    ctx.font = '500 9px ' + FONT_STACKS.mono;
+    ctx.fillStyle = rgba(ink, 0.52);
     ctx.textAlign = 'left';
-    ctx.fillText('比 例 尺', x, y - 12);
+    ctx.fillText('SCALE', x, y - 10);
     for (let i = 0; i < 4; i++) {
-      ctx.fillStyle = i % 2 === 0 ? rgba(ink, 0.62) : 'rgba(246,239,224,0.4)';
+      ctx.fillStyle = i % 2 === 0 ? rgba(ink, 0.58) : 'rgba(255,255,255,0.38)';
       ctx.fillRect(x + i * segment, y, segment, height);
     }
-    ctx.strokeStyle = rgba(ink, 0.72);
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(ink, 0.48);
+    ctx.lineWidth = 0.8;
     ctx.strokeRect(x, y, barWidth, height);
-    ctx.beginPath();
-    for (let i = 0; i <= 4; i += 2) {
-      ctx.moveTo(x + i * segment, y);
-      ctx.lineTo(x + i * segment, y - 6);
-    }
-    ctx.stroke();
-    ctx.fillStyle = rgba(ink, 0.74);
-    ctx.font = '600 11px ' + FONT_STACKS.serif;
-    ctx.fillText('0', x, y + 23);
-    ctx.fillText('200', x + segment * 2 - 9, y + 23);
-    ctx.fillText('400 里', x + barWidth - 33, y + 23);
+    ctx.fillStyle = rgba(ink, 0.58);
+    ctx.font = '500 9px ' + FONT_STACKS.sans;
+    ctx.fillText('0', x, y + 18);
+    ctx.fillText('200', x + segment * 2 - 8, y + 18);
+    ctx.fillText('400 km', x + barWidth - 35, y + 18);
     ctx.restore();
   }
 
   function drawCompass(ctx) {
     const theme = currentTheme();
     const ink = theme.ink;
-    const cx = W - 172;
-    const cy = H - 168;
-    const R = 86;
+    const cx = W - 138;
+    const cy = H - 138;
+    const R = 36;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.globalAlpha = 0.9;
-    ctx.lineJoin = 'round';
-
-    // rings
     ctx.strokeStyle = rgba(ink, 0.3);
-    ctx.lineWidth = 0.9;
+    ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.arc(0, 0, R + 20, 0, Math.PI * 2);
+    ctx.arc(0, 0, R + 13, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(0, 0, R * 0.76, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // teardrop ticks
-    for (let i = 0; i < 32; i++) {
-      const a = (i / 32) * Math.PI * 2;
-      const r1 = R + 13;
-      const r2 = r1 + (i % 4 === 0 ? 6 : 3);
-      ctx.strokeStyle = rgba(ink, i % 4 === 0 ? 0.4 : 0.22);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const r1 = R + 7;
+      const r2 = R + (i % 2 === 0 ? 13 : 10);
       ctx.beginPath();
       ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
       ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
       ctx.stroke();
     }
-
-    // 16-point star
+    // modern north needle
     ctx.beginPath();
-    for (let i = 0; i < 16; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI) / 8;
-      let r;
-      if (i % 2 === 1) r = R * 0.13;
-      else r = i % 4 === 0 ? R : R * 0.61;
-      const px = Math.cos(a) * r;
-      const py = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
+    ctx.moveTo(0, -R);
+    ctx.lineTo(-11, 8);
+    ctx.lineTo(0, 2);
     ctx.closePath();
-    ctx.fillStyle = rgba(ink, 0.16);
+    ctx.fillStyle = '#2d8cff';
     ctx.fill();
-    ctx.strokeStyle = rgba(ink, 0.58);
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // four cardinal blades
-    for (let i = 0; i < 4; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI) / 2;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(Math.cos(a - 0.18) * R * 0.18, Math.sin(a - 0.18) * R * 0.18);
-      ctx.lineTo(Math.cos(a) * R * 0.9, Math.sin(a) * R * 0.9);
-      ctx.lineTo(Math.cos(a + 0.18) * R * 0.18, Math.sin(a + 0.18) * R * 0.18);
-      ctx.closePath();
-      ctx.fillStyle = rgba(ink, i % 2 === 0 ? 0.32 : 0.13);
-      ctx.fill();
-      ctx.strokeStyle = rgba(ink, 0.55);
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    ctx.arc(0, 0, 5, 0, Math.PI * 2);
-    ctx.fillStyle = rgba('#f3ebd8', 0.65);
-    ctx.fill();
-    ctx.strokeStyle = rgba(ink, 0.7);
+    ctx.strokeStyle = rgba(ink, 0.55);
+    ctx.lineWidth = 0.8;
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(0, 0, 2, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(ink, 0.8);
-    ctx.fill();
-
-    // cardinal letters
-    ctx.font = '600 17px ' + FONT_STACKS.kai;
+    ctx.moveTo(0, -R + 8);
+    ctx.lineTo(0, 20);
+    ctx.strokeStyle = rgba(ink, 0.2);
+    ctx.stroke();
+    ctx.font = '600 10px ' + FONT_STACKS.sans;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = rgba(ink, 0.9);
-    ctx.fillText('北', 0, -R - 24);
-    ctx.fillText('东', R + 34, 0);
-    ctx.fillText('南', 0, R + 27);
-    ctx.fillText('西', -R - 34, 0);
+    ctx.fillStyle = rgba(ink, 0.72);
+    ctx.fillText('N', 0, -R - 16);
     ctx.restore();
   }
 
@@ -1712,49 +1550,27 @@
     if (!docState.settings.frame) return;
     const theme = currentTheme();
     const ink = theme.ink;
+    const inset = 22;
     ctx.save();
-    ctx.lineJoin = 'miter';
-    ctx.strokeStyle = rgba(ink, 0.64);
-    ctx.lineWidth = 2.3;
-    ctx.strokeRect(26, 26, W - 52, H - 52);
-    ctx.strokeStyle = rgba(ink, 0.3);
-    ctx.lineWidth = 0.9;
-    ctx.strokeRect(38, 38, W - 76, H - 76);
+    ctx.strokeStyle = rgba(ink, 0.25);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
 
-    // corner flourishes
-    ctx.strokeStyle = rgba(ink, 0.42);
-    ctx.lineWidth = 1.2;
-    const c = 56;
+    ctx.strokeStyle = '#2d8cff';
+    ctx.lineWidth = 2;
+    const len = 14;
     const corners = [
-      [c, c, 1, 1], [W - c, c, -1, 1],
-      [c, H - c, 1, -1], [W - c, H - c, -1, -1]
+      [inset, inset, 1, 1],
+      [W - inset, inset, -1, 1],
+      [inset, H - inset, 1, -1],
+      [W - inset, H - inset, -1, -1]
     ];
-    corners.forEach(function (corner) {
-      const x = corner[0];
-      const y = corner[1];
-      const sx = corner[2];
-      const sy = corner[3];
+    corners.forEach(function (c) {
       ctx.beginPath();
-      ctx.moveTo(x + sx * 18, y);
-      ctx.lineTo(x, y);
-      ctx.lineTo(x, y + sy * 18);
-      ctx.moveTo(x + sx * 9, y + sy * 9);
-      ctx.lineTo(x + sx * 9, y + sy * 2);
-      ctx.lineTo(x + sx * 2, y + sy * 9);
+      ctx.moveTo(c[0] + c[2] * len, c[1]);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(c[0], c[1] + c[3] * len);
       ctx.stroke();
-    });
-
-    // edge diamonds
-    ctx.fillStyle = rgba(ink, 0.34);
-    const diamonds = [
-      [W / 2, 26], [W / 2, H - 26], [26, H / 2], [W - 26, H / 2]
-    ];
-    diamonds.forEach(function (p) {
-      ctx.save();
-      ctx.translate(p[0], p[1]);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillRect(-3.4, -3.4, 6.8, 6.8);
-      ctx.restore();
     });
     ctx.restore();
   }
@@ -2029,7 +1845,7 @@
     }
     if (obj.type === 'text') {
       measureCtx.save();
-      const family = FONT_STACKS[obj.font] || FONT_STACKS.kai;
+      const family = FONT_STACKS[obj.font] || FONT_STACKS.sans;
       measureCtx.font = (obj.italic ? 'italic ' : '') + '500 ' + obj.size + 'px ' + family;
       const width = measureTrackedText(measureCtx, obj.text, obj.letterSpacing);
       measureCtx.restore();
@@ -2046,7 +1862,7 @@
       let bottom = obj.y + s * 1.7;
       if (obj.name) {
         measureCtx.save();
-        measureCtx.font = '600 ' + obj.labelSize + 'px ' + FONT_STACKS.kai;
+        measureCtx.font = '600 ' + obj.labelSize + 'px ' + FONT_STACKS.sans;
         const w = measureCtx.measureText(obj.name).width;
         measureCtx.restore();
         const layout = cityLabelLayout(obj);
@@ -2205,7 +2021,7 @@
 
   function updateReadout(world) {
     if (!world || !pointInMap(world)) {
-      dom.readoutText.textContent = '世界舆图 · 手绘稿';
+      dom.readoutText.textContent = '就绪';
       return;
     }
     const lon = (world.x / W) * 360 - 180;
@@ -2634,6 +2450,7 @@
   }
 
   function addLayerFromPreset(presetKey) {
+    activateSidebarTab('layers');
     const preset = LAYER_PRESETS.find(function (p) { return p.key === presetKey; }) || LAYER_PRESETS[LAYER_PRESETS.length - 1];
     const usedNames = docState.layers.map(function (l) { return l.name; });
     let name = preset.name;
@@ -2891,6 +2708,7 @@
   function setTool(id) {
     if (!TOOL_DEFS[id]) return;
     if (interaction && interaction.type !== 'pan') return;
+    closeAppMenu();
     if (inlineState) closeInlineEditor(false);
     cancelDrafts();
     activeTool = id;
@@ -3166,6 +2984,7 @@
     const count = docState.layers.length;
     dom.docStats.textContent = W + ' × ' + H + ' · ' + count + ' 个图层';
     dom.layerCount.textContent = count + ' 层';
+    document.title = 'Atlas Studio · ' + docState.title;
     if (document.activeElement !== dom.docTitle) dom.docTitle.value = docState.title;
   }
 
@@ -3185,8 +3004,8 @@
   function positionInlineEditor(world) {
     const screen = worldToScreen(world);
     const stageRect = dom.stage.getBoundingClientRect();
-    const width = 284;
-    const height = 118;
+    const width = 272;
+    const height = 108;
     let left = screen.x + 14;
     let top = screen.y + 14;
     if (left + width > stageRect.width - 10) left = screen.x - width - 14;
@@ -3200,7 +3019,7 @@
   function openInlineEditor(mode, data) {
     inlineState = { mode: mode, data: data };
     let label = '添加地名';
-    let placeholder = '写下名称…';
+    let placeholder = '输入名称…';
     let value = '';
     if (mode === 'new-city') {
       label = '命名城邦 · 可留空';
@@ -3607,7 +3426,7 @@
       stroke: settings.strokeWidth > 0 ? settings.stroke : null,
       strokeWidth: settings.strokeWidth,
       opacity: settings.opacity,
-      texture: true,
+      texture: false,
       glow: true,
       blur: 0
     };
@@ -3989,6 +3808,14 @@
     const lower = key.toLowerCase();
     const mod = event.ctrlKey || event.metaKey;
 
+    if (openMenuKey) {
+      if (key === 'Escape') {
+        event.preventDefault();
+        closeAppMenu();
+      }
+      return;
+    }
+
     if (key === ' ' && !mod) {
       if (!spaceDown) {
         spaceDown = true;
@@ -4017,6 +3844,16 @@
     if (mod && lower === 'o') {
       event.preventDefault();
       dom.importInput.click();
+      return;
+    }
+    if (mod && lower === 'n') {
+      event.preventDefault();
+      startNewMap();
+      return;
+    }
+    if (mod && lower === 'e') {
+      event.preventDefault();
+      exportPNG();
       return;
     }
     if (mod && lower === 'd') {
@@ -4085,6 +3922,11 @@
     if (key === '0') {
       event.preventDefault();
       fitToScreen();
+      return;
+    }
+    if (key === '1') {
+      event.preventDefault();
+      setZoom(1);
       return;
     }
     if (key === '?') {
@@ -4163,14 +4005,25 @@
     });
   }
 
+  function promptLoadSample() {
+    confirmDialog({
+      title: '载入示例地图？',
+      body: '当前地图将被「艾瑟兰大陆」示例替换。未导出的内容会丢失。',
+      confirmLabel: '载入示例',
+      danger: true
+    }).then(function (ok) {
+      if (ok) loadDocument(createSampleWorld(), { tool: 'brush', toastText: '已载入示例地图', dirty: true });
+    });
+  }
+
   function openHelp() {
     closeLayerPopover();
     const body =
-      '<div class="guide-lead">把海岸、山川和故事分门别类地放进图层里。隐藏、调色、叠加，随时重新编排你的世界。</div>' +
+      '<div class="guide-lead">在图层上绘制海岸、山川与城邦，用混合模式和透明度叠出一张完整的世界地图。</div>' +
       '<div class="guide-section"><h4>快速上手</h4><div class="guide-tips">' +
       '<div class="guide-tip"><b>① 先画陆地</b>用「地块」连续点击勾勒海岸线，按 Enter 或点回起点闭合。</div>' +
       '<div class="guide-tip"><b>② 叠加细节</b>在山脉图层拖出山脊，在森林图层种下树丛，在城邦图层放下城市。</div>' +
-      '<div class="guide-tip"><b>③ 经营图层</b>在图层面板中拖动排序，调整不透明度、混合模式，或锁定已经画好的内容。</div>' +
+      '<div class="guide-tip"><b>③ 管理图层</b>在图层面板中拖动排序，调整不透明度、混合模式，或锁定已经画好的内容。</div>' +
       '<div class="guide-tip"><b>④ 保存与导出</b>工程会自动保存在本机浏览器。使用「保存工程」下载 .json 备份，或导出高清 PNG。</div>' +
       '</div></div>' +
       '<div class="guide-section"><h4>快捷键</h4><div class="shortcut-grid">' +
@@ -4181,30 +4034,155 @@
       '<div class="shortcut"><span>调整笔触大小</span><span><kbd>[</kbd> <kbd>]</kbd></span></div>' +
       '<div class="shortcut"><span>平移 / 缩放</span><span><kbd>空格</kbd> / <kbd>滚轮</kbd></span></div>' +
       '<div class="shortcut"><span>删除所选 / 复制</span><span><kbd>Delete</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></span></div>' +
-      '<div class="shortcut"><span>适应画布 / 保存工程</span><span><kbd>0</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></span></div>' +
+      '<div class="shortcut"><span>适应画布 / 实际大小</span><span><kbd>0</kbd> / <kbd>1</kbd></span></div>' +
       '</div></div>' +
       '<div class="guide-section"><h4>一点提示</h4><p>图层从下往上叠加；图层面板中越靠上的图层，会盖住下面的内容。用「选择」工具可以移动或删除已经画下的对象，双击文字与城邦可以直接修改。</p></div>' +
-      '<div class="modal-footnote">你的草稿只保存在本机浏览器中 · 建议定期下载工程文件</div>';
+      '<div class="modal-footnote">工程存储在本机浏览器中 · 建议定期下载工程文件</div>';
     showModal({
-      title: '舆图使用指南',
+      title: '使用指南',
       body: body,
       actions: [
         { label: '载入示例地图', value: 'sample', className: 'btn' },
-        { label: '开始探索', value: null, className: 'btn-primary' }
+        { label: '开始编辑', value: null, className: 'btn-primary' }
       ],
       onClose: function (value) {
-        if (value === 'sample') {
-          confirmDialog({
-            title: '载入示例地图？',
-            body: '当前地图将被「艾瑟兰大陆」示例替换。未导出的内容会丢失。',
-            confirmLabel: '载入示例',
-            danger: true
-          }).then(function (ok) {
-            if (ok) loadDocument(createSampleWorld(), { tool: 'brush', toastText: '已载入示例世界', dirty: true });
-          });
-        }
+        if (value === 'sample') promptLoadSample();
       }
     });
+  }
+
+  /* ============================================================
+     Panels and application menus
+     ============================================================ */
+  function activateSidebarTab(name) {
+    const tab = name === 'map' ? 'map' : 'layers';
+    activeSidebarTab = tab;
+    if (dom.sidebar) dom.sidebar.dataset.panel = tab;
+    $$('[data-panel-tab]', dom.sidebar).forEach(function (btn) {
+      const active = btn.dataset.panelTab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    $$('[data-panel-page]', dom.sidebar).forEach(function (page) {
+      const active = page.dataset.panelPage === tab;
+      page.hidden = !active;
+      page.classList.toggle('is-active', active);
+    });
+    if (tab !== 'layers') closeLayerPopover();
+  }
+
+  const MENU_DEFS = {
+    file: [
+      { label: '新建地图', shortcut: 'Ctrl+N', action: 'new' },
+      { sep: true },
+      { label: '导入工程…', shortcut: 'Ctrl+O', action: 'import' },
+      { label: '保存工程…', shortcut: 'Ctrl+S', action: 'save' },
+      { label: '导出 PNG…', shortcut: 'Ctrl+E', action: 'export' }
+    ],
+    edit: [
+      { label: '撤销', shortcut: 'Ctrl+Z', action: 'undo', enabled: function () { return historyUndo.length > 0; } },
+      { label: '重做', shortcut: 'Ctrl+Shift+Z', action: 'redo', enabled: function () { return historyRedo.length > 0; } },
+      { sep: true },
+      { label: '复制所选对象', shortcut: 'Ctrl+D', action: 'duplicate-selection', enabled: function () { return !!selection; } },
+      { label: '删除所选对象', shortcut: 'Delete', action: 'delete-selection', enabled: function () { return !!selection; } }
+    ],
+    layer: [
+      { label: '新建图层…', action: 'add-layer' },
+      { label: '复制当前图层', action: 'duplicate-layer', enabled: function () { return !!getActiveLayer(); } },
+      { label: '删除当前图层', action: 'delete-layer', enabled: function () { return !!getActiveLayer() && docState.layers.length > 1; } }
+    ],
+    view: [
+      { label: '适应画布', shortcut: '0', action: 'fit' },
+      { label: '实际大小 100%', shortcut: '1', action: 'actual-size' },
+      { sep: true },
+      { label: '显示经纬网格', action: 'toggle-grid', checked: function () { return docState.settings.grid; } },
+      { label: '显示画布边框', action: 'toggle-frame', checked: function () { return docState.settings.frame; } },
+      { label: '显示指北与比例尺', action: 'toggle-compass', checked: function () { return docState.settings.compass; } }
+    ],
+    help: [
+      { label: '使用指南', shortcut: '?', action: 'help' },
+      { label: '载入示例地图…', action: 'sample' }
+    ]
+  };
+
+  function closeAppMenu() {
+    if (!openMenuKey) return;
+    openMenuKey = null;
+    if (dom.menuPopover) dom.menuPopover.hidden = true;
+    $$('.menu-trigger', dom.menubar).forEach(function (btn) {
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function openAppMenu(key, trigger) {
+    if (!MENU_DEFS[key]) return;
+    if (openMenuKey === key) {
+      closeAppMenu();
+      return;
+    }
+    closeAppMenu();
+    const items = MENU_DEFS[key];
+    let html = '';
+    items.forEach(function (item) {
+      if (item.sep) {
+        html += '<div class="menu-sep"></div>';
+        return;
+      }
+      const disabled = item.enabled ? !item.enabled() : false;
+      const checked = item.checked ? !!item.checked() : false;
+      html += '<button class="menu-item" data-menu-action="' + item.action + '"' + (disabled ? ' disabled' : '') + '>' +
+        '<span class="menu-label"><span class="menu-check">' + (checked ? '✓' : '') + '</span>' + escapeHtml(item.label) + '</span>' +
+        (item.shortcut ? '<kbd>' + escapeHtml(item.shortcut) + '</kbd>' : '') +
+        '</button>';
+    });
+    dom.menuPopover.innerHTML = html;
+    dom.menuPopover.hidden = false;
+    openMenuKey = key;
+    $$('.menu-trigger', dom.menubar).forEach(function (btn) {
+      const active = btn.dataset.menu === key;
+      btn.classList.toggle('is-open', active);
+      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+    const rect = trigger.getBoundingClientRect();
+    const popRect = dom.menuPopover.getBoundingClientRect();
+    let left = Math.min(rect.left, window.innerWidth - popRect.width - 8);
+    let top = rect.bottom + 3;
+    if (top + popRect.height > window.innerHeight - 8) top = Math.max(8, rect.top - popRect.height - 3);
+    dom.menuPopover.style.left = Math.max(8, left) + 'px';
+    dom.menuPopover.style.top = top + 'px';
+  }
+
+  function handleMenuAction(action) {
+    closeAppMenu();
+    switch (action) {
+      case 'new': startNewMap(); break;
+      case 'import': dom.importInput.click(); break;
+      case 'save': saveProjectFile(); break;
+      case 'export': exportPNG(); break;
+      case 'undo': undo(); break;
+      case 'redo': redo(); break;
+      case 'duplicate-selection': if (selection) duplicateSelected(); break;
+      case 'delete-selection': if (selection) deleteSelected(); break;
+      case 'add-layer':
+        if (isNarrow()) {
+          dom.sidebar.classList.add('is-open');
+          dom.sidebarToggle.setAttribute('aria-expanded', 'true');
+        }
+        activateSidebarTab('layers');
+        openLayerPopover();
+        break;
+      case 'duplicate-layer': duplicateLayer(); break;
+      case 'delete-layer': deleteLayer(); break;
+      case 'fit': fitToScreen(); break;
+      case 'actual-size': setZoom(1); break;
+      case 'toggle-grid': dom.gridToggle.click(); break;
+      case 'toggle-frame': dom.frameToggle.click(); break;
+      case 'toggle-compass': dom.compassToggle.click(); break;
+      case 'help': openHelp(); break;
+      case 'sample': promptLoadSample(); break;
+      default: break;
+    }
   }
 
   /* ============================================================
@@ -4341,6 +4319,23 @@
       if (event.target.closest('.swatch-custom')) event.stopPropagation();
     });
 
+    dom.menubar.addEventListener('click', function (event) {
+      const trigger = event.target.closest('.menu-trigger');
+      if (!trigger) return;
+      event.stopPropagation();
+      openAppMenu(trigger.dataset.menu, trigger);
+    });
+
+    dom.menuPopover.addEventListener('click', function (event) {
+      const item = event.target.closest('[data-menu-action]');
+      if (item && !item.disabled) handleMenuAction(item.dataset.menuAction);
+    });
+
+    dom.sidebar.addEventListener('click', function (event) {
+      const tab = event.target.closest('[data-panel-tab]');
+      if (tab) activateSidebarTab(tab.dataset.panelTab);
+    });
+
     dom.layerList.addEventListener('click', function (event) {
       const row = event.target.closest('.layer-row');
       if (!row) return;
@@ -4445,6 +4440,7 @@
 
     dom.addLayerBtn.addEventListener('click', function (event) {
       event.stopPropagation();
+      activateSidebarTab('layers');
       if (!dom.layerPopover.hidden) closeLayerPopover();
       else openLayerPopover();
     });
@@ -4564,14 +4560,26 @@
       if (event.target === dom.modalBackdrop) closeModal(false);
     });
 
+    dom.modalClose.addEventListener('click', function () {
+      closeModal(false);
+    });
+
     document.addEventListener('pointerdown', function (event) {
       if (!dom.layerPopover.hidden && !event.target.closest('#layerPopover') && !event.target.closest('#addLayerBtn')) {
         closeLayerPopover();
+      }
+      if (openMenuKey && !event.target.closest('#menuPopover') && !event.target.closest('#menubar')) {
+        closeAppMenu();
       }
       if (isNarrow() && dom.sidebar.classList.contains('is-open') &&
           !event.target.closest('#sidebar') && !event.target.closest('#sidebarToggle')) {
         dom.sidebar.classList.remove('is-open');
       }
+    });
+
+    window.addEventListener('resize', function () {
+      closeAppMenu();
+      closeLayerPopover();
     });
 
     window.addEventListener('keydown', handleKeyDown);

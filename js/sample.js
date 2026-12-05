@@ -69,13 +69,13 @@
       type: 'shape',
       points: scaledCoast(pointsList, factor),
       fill: null,
-      stroke: '#cbd6c6',
-      strokeWidth: 1.5,
+      stroke: '#7fa9ba',
+      strokeWidth: 1.4,
       opacity: opacity,
       texture: false,
       glow: false,
       blur: 0,
-      dash: [8, 17]
+      dash: [7, 16]
     };
   }
 
@@ -188,9 +188,9 @@
       x: x,
       y: y,
       size: size,
-      color: opts.color || '#37453a',
+      color: opts.color || '#33424b',
       opacity: opts.opacity == null ? 0.95 : opts.opacity,
-      font: opts.font || 'kai',
+      font: opts.font || 'sans',
       align: opts.align || 'center',
       letterSpacing: opts.letterSpacing || 0,
       rotation: opts.rotation || 0,
@@ -207,7 +207,7 @@
       y: y,
       size: opts.size || 27,
       style: style || 'city',
-      color: opts.color || '#283529',
+      color: opts.color || '#31434c',
       opacity: 1,
       labelSize: opts.labelSize || 28,
       labelSide: opts.labelSide || 'right'
@@ -277,17 +277,17 @@
     });
 
     const landStyle = {
-      fill: '#e9dbbb',
-      stroke: '#495547',
-      strokeWidth: 3.8,
-      texture: true,
+      fill: '#e8e8e0',
+      stroke: '#465a62',
+      strokeWidth: 3.2,
+      texture: false,
       glow: true,
       opacity: 1
     };
-    const northStyle = Object.assign({}, landStyle, { fill: '#e3ddc6', stroke: '#4f5d51', strokeWidth: 3.5 });
-    const southStyle = Object.assign({}, landStyle, { fill: '#e7cfa8', stroke: '#575b48', strokeWidth: 3.5 });
-    const eastStyle = Object.assign({}, landStyle, { fill: '#e7dab9', strokeWidth: 3.2 });
-    const isleStyle = Object.assign({}, landStyle, { fill: '#e6d7b6', strokeWidth: 2.9 });
+    const northStyle = Object.assign({}, landStyle, { fill: '#e7e9e4', stroke: '#4e626a', strokeWidth: 3 });
+    const southStyle = Object.assign({}, landStyle, { fill: '#e7e3d8', stroke: '#5b6158', strokeWidth: 3 });
+    const eastStyle = Object.assign({}, landStyle, { fill: '#e9e9e2', strokeWidth: 2.8 });
+    const isleStyle = Object.assign({}, landStyle, { fill: '#e7e7df', strokeWidth: 2.5 });
 
     const shelfObjects = [
       shelfRing(mainCoast, 1.028, 0.36),
@@ -301,32 +301,32 @@
 
     const landObjects = [
       shapeObj(mainCoast, landStyle.fill, landStyle.stroke, landStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }),
       shapeObj(northCoast, northStyle.fill, northStyle.stroke, northStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }),
       shapeObj(southCoast, southStyle.fill, southStyle.stroke, southStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }),
       shapeObj(westIsle, isleStyle.fill, isleStyle.stroke, isleStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }),
       shapeObj(farIsle, eastStyle.fill, eastStyle.stroke, eastStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }),
       shapeObj(southIsle, isleStyle.fill, isleStyle.stroke, isleStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       })
     ];
     eastIsles.forEach(function (coast) {
       landObjects.push(shapeObj(coast, eastStyle.fill, eastStyle.stroke, eastStyle.strokeWidth, {
-        texture: true, glow: true
+        texture: false, glow: true
       }));
     });
     tinyIsles.forEach(function (coast) {
-      landObjects.push(shapeObj(coast, isleStyle.fill, isleStyle.stroke, 2.2, {
-        texture: true, glow: true
+      landObjects.push(shapeObj(coast, isleStyle.fill, isleStyle.stroke, 2, {
+        texture: false, glow: true
       }));
     });
 
@@ -338,19 +338,19 @@
         [560, 530], [660, 480], [780, 500], [880, 470], [1000, 520], [1080, 600],
         [1100, 690], [1030, 760], [930, 780], [820, 740], [720, 760], [610, 700],
         [520, 630]
-      ]), '#c5b387', 0.17, 20),
+      ]), '#c3c9c4', 0.18, 20),
       washObj(points([
         [900, 800], [990, 790], [1080, 812], [1135, 760], [1100, 688], [1010, 700],
         [930, 722], [884, 752]
-      ]), '#d3af6f', 0.3, 18),
+      ]), '#d9c8a6', 0.27, 18),
       washObj(points([
         [1420, 320], [1580, 300], [1780, 310], [1940, 350], [1980, 410], [1860, 450],
         [1700, 430], [1540, 470], [1440, 420]
-      ]), '#91a695', 0.22, 16),
+      ]), '#c2d3cd', 0.18, 16),
       washObj(points([
         [1360, 1100], [1460, 1080], [1570, 1110], [1650, 1160], [1580, 1220],
         [1460, 1200], [1380, 1170]
-      ]), '#d3b178', 0.19, 18)
+      ]), '#d3c09e', 0.18, 18)
     );
 
     const ridges = [
@@ -358,23 +358,23 @@
         items: mountainRange([[630, 498], [732, 466], [820, 504], [904, 466], [986, 528], [1054, 588], [1116, 632]], 28, 901, 24, 52, 24, {
           peak: { x: 846, y: 438, size: 58, seed: 99011 }
         }),
-        color: '#303d2d', opacity: 0.96
+        color: '#344952', opacity: 0.95
       },
       {
         items: mountainRange([[540, 708], [614, 744], [686, 776], [752, 820]], 13, 902, 16, 34, 15),
-        color: '#374532', opacity: 0.88
+        color: '#40555c', opacity: 0.84
       },
       {
         items: mountainRange([[1498, 380], [1594, 348], [1688, 388], [1784, 354], [1876, 404]], 18, 903, 19, 40, 18),
-        color: '#334231', opacity: 0.9
+        color: '#3d5159', opacity: 0.88
       },
       {
         items: mountainRange([[1384, 1118], [1466, 1142], [1550, 1160], [1618, 1198]], 9, 904, 15, 29, 12),
-        color: '#494b35', opacity: 0.82
+        color: '#5c6058', opacity: 0.78
       },
       {
         items: [{ x: 2154, y: 664, size: 46, seed: 93009 }],
-        color: '#374534', opacity: 0.86
+        color: '#42565e', opacity: 0.82
       }
     ];
 
@@ -393,95 +393,95 @@
       washObj(points([
         [584, 618], [682, 576], [786, 596], [878, 640], [918, 712], [878, 790],
         [790, 822], [692, 792], [612, 758], [562, 682]
-      ]), '#8fa27a', 0.25, 22),
+      ]), '#9cac9a', 0.24, 22),
       washObj(points([
         [1408, 492], [1484, 494], [1570, 524], [1662, 496], [1748, 526], [1696, 572],
         [1578, 568], [1488, 558], [1420, 540]
-      ]), '#7d9372', 0.2, 16),
+      ]), '#8fa69a', 0.2, 16),
       washObj(points([
         [1338, 1104], [1424, 1084], [1532, 1110], [1610, 1158], [1542, 1216],
         [1442, 1200], [1362, 1170]
-      ]), '#8e9d68', 0.18, 16),
+      ]), '#a3af91', 0.16, 16),
       washObj(points([
         [1800, 676], [1880, 658], [1970, 686], [2028, 742], [1970, 796], [1870, 784],
         [1802, 734]
-      ]), '#889879', 0.16, 18)
+      ]), '#94a697', 0.15, 18)
     ];
 
     vegetationObjects.push(
-      { type: 'stamps', stampType: 'tree', items: forestCluster(746, 682, 142, 92, 86, 301, 14, 24), color: '#50684f', opacity: 0.88 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1018, 566, 68, 48, 34, 302, 12, 20), color: '#4d654e', opacity: 0.82 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1584, 522, 116, 42, 38, 303, 12, 20), color: '#516a55', opacity: 0.8 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1440, 1140, 100, 50, 30, 304, 12, 21), color: '#5a6e4b', opacity: 0.76 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(332, 802, 53, 42, 17, 305, 11, 19), color: '#526b51', opacity: 0.78 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1804, 762, 84, 54, 22, 306, 10, 18), color: '#596e55', opacity: 0.72 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1940, 956, 42, 26, 10, 307, 9, 16), color: '#5d7057', opacity: 0.7 },
-      { type: 'stamps', stampType: 'tree', items: forestCluster(1136, 1222, 62, 28, 16, 308, 10, 17), color: '#617249', opacity: 0.7 }
+      { type: 'stamps', stampType: 'tree', items: forestCluster(746, 682, 142, 92, 86, 301, 14, 24), color: '#5a7564', opacity: 0.86 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1018, 566, 68, 48, 34, 302, 12, 20), color: '#587262', opacity: 0.8 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1584, 522, 116, 42, 38, 303, 12, 20), color: '#5b7461', opacity: 0.78 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1440, 1140, 100, 50, 30, 304, 12, 21), color: '#687a5c', opacity: 0.72 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(332, 802, 53, 42, 17, 305, 11, 19), color: '#5c7564', opacity: 0.76 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1804, 762, 84, 54, 22, 306, 10, 18), color: '#607867', opacity: 0.7 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1940, 956, 42, 26, 10, 307, 9, 16), color: '#64786a', opacity: 0.68 },
+      { type: 'stamps', stampType: 'tree', items: forestCluster(1136, 1222, 62, 28, 16, 308, 10, 17), color: '#6c7b5f', opacity: 0.68 }
     );
 
     /* ---- water --------------------------------------------------------- */
     const lakeOne = shapeObj(points([
       [782, 680], [814, 660], [850, 674], [858, 704], [830, 724], [796, 714], [776, 698]
-    ]), '#86a8a2', '#526f6d', 2.8, { texture: false, glow: true });
+    ]), '#78a5b7', '#50788a', 2.4, { texture: false, glow: true });
 
     const lakeTwo = shapeObj(points([
       [1624, 428], [1658, 414], [1692, 430], [1688, 460], [1654, 470], [1624, 452]
-    ]), '#91ada7', '#5c7977', 2.2, { texture: false });
+    ]), '#82adbc', '#587f8e', 2, { texture: false });
 
     const waterObjects = [
       lakeOne,
       lakeTwo,
-      riverObj(points([[812, 692], [790, 728], [756, 766], [716, 808], [678, 850], [638, 886], [600, 912], [568, 934]]), 10.5, '#5f8387', 0.9),
-      riverObj(points([[932, 588], [964, 642], [988, 700], [1028, 740], [1080, 778], [1116, 814], [1152, 840]]), 11.5, '#5a7e83', 0.9),
-      riverObj(points([[1658, 432], [1640, 460], [1596, 480], [1558, 506]]), 5.8, '#67898c', 0.85),
-      riverObj(points([[1438, 1100], [1470, 1136], [1506, 1170], [1520, 1214], [1544, 1242]]), 6.5, '#67888a', 0.82),
-      riverObj(points([[330, 762], [342, 794], [336, 824], [350, 850]]), 4.2, '#6c8a8b', 0.78),
-      riverObj(points([[1008, 518], [1034, 546], [1060, 580], [1086, 618]]), 4.6, '#6a898a', 0.76),
-      riverObj(points([[1842, 418], [1814, 452], [1780, 474], [1752, 506], [1716, 520]]), 4.2, '#6f8d8f', 0.72)
+      riverObj(points([[812, 692], [790, 728], [756, 766], [716, 808], [678, 850], [638, 886], [600, 912], [568, 934]]), 9.5, '#4f8fa5', 0.9),
+      riverObj(points([[932, 588], [964, 642], [988, 700], [1028, 740], [1080, 778], [1116, 814], [1152, 840]]), 10.5, '#4d8ba1', 0.9),
+      riverObj(points([[1658, 432], [1640, 460], [1596, 480], [1558, 506]]), 5.2, '#578fa2', 0.85),
+      riverObj(points([[1438, 1100], [1470, 1136], [1506, 1170], [1520, 1214], [1544, 1242]]), 5.8, '#578c9e', 0.82),
+      riverObj(points([[330, 762], [342, 794], [336, 824], [350, 850]]), 3.8, '#5f91a0', 0.78),
+      riverObj(points([[1008, 518], [1034, 546], [1060, 580], [1086, 618]]), 4.2, '#5b8f9f', 0.76),
+      riverObj(points([[1842, 418], [1814, 452], [1780, 474], [1752, 506], [1716, 520]]), 3.8, '#5f91a0', 0.72)
     ];
 
     /* ---- people, roads and sea routes --------------------------------- */
     const humanObjects = [
-      routeObj(points([[846, 672], [892, 646], [944, 598], [994, 556]]), '#7c6244', 3, [9, 8], 0.65),
-      routeObj(points([[830, 676], [784, 720], [736, 762], [680, 810], [632, 850], [592, 884]]), '#7c6244', 3, [9, 8], 0.65),
-      routeObj(points([[874, 684], [872, 736], [860, 790], [854, 848]]), '#7c6244', 2.8, [8, 8], 0.6),
-      routeObj(points([[1176, 790], [1260, 844], [1400, 828], [1530, 742], [1640, 614], [1670, 522], [1616, 478]]), '#4f7476', 2.6, [6, 9], 0.68),
-      routeObj(points([[384, 828], [452, 870], [512, 900], [562, 914]]), '#4f7476', 2.5, [6, 9], 0.64)
+      routeObj(points([[846, 672], [892, 646], [944, 598], [994, 556]]), '#8b8478', 2.4, [8, 8], 0.62),
+      routeObj(points([[830, 676], [784, 720], [736, 762], [680, 810], [632, 850], [592, 884]]), '#8b8478', 2.4, [8, 8], 0.62),
+      routeObj(points([[874, 684], [872, 736], [860, 790], [854, 848]]), '#8b8478', 2.2, [7, 8], 0.58),
+      routeObj(points([[1176, 790], [1260, 844], [1400, 828], [1530, 742], [1640, 614], [1670, 522], [1616, 478]]), '#5c8594', 2.2, [5, 9], 0.65),
+      routeObj(points([[384, 828], [452, 870], [512, 900], [562, 914]]), '#5c8594', 2.2, [5, 9], 0.62)
     ];
 
     const cities = [
-      cityObj('白塔城', 858, 666, 'capital', { size: 36, labelSize: 36, labelSide: 'right' }),
-      cityObj('石堡', 1008, 538, 'city', { size: 28, labelSize: 29, labelSide: 'right' }),
-      cityObj('雾港', 1106, 782, 'port', { size: 30, labelSize: 30, labelSide: 'right' }),
-      cityObj('银港', 576, 902, 'port', { size: 30, labelSize: 31, labelSide: 'left' }),
-      cityObj('风谷镇', 652, 794, 'city', { size: 26, labelSize: 27, labelSide: 'left' }),
-      cityObj('旧塔遗迹', 858, 884, 'ruin', { size: 27, labelSize: 25, color: '#4d4634', labelSide: 'below' }),
-      cityObj('青屿港', 334, 806, 'port', { size: 27, labelSize: 27, labelSide: 'below' }),
-      cityObj('晨星港', 1576, 480, 'port', { size: 30, labelSize: 30, labelSide: 'right' }),
-      cityObj('雪哨', 1840, 392, 'city', { size: 25, labelSize: 26, labelSide: 'right' }),
-      cityObj('赤砂城', 1492, 1180, 'city', { size: 29, labelSize: 30, color: '#433d2e', labelSide: 'below' }),
-      cityObj('礁堡', 1884, 790, 'ruin', { size: 23, labelSize: 23, color: '#4d4738', labelSide: 'below' })
+      cityObj('白塔城', 858, 666, 'capital', { size: 34, labelSize: 32, labelSide: 'right' }),
+      cityObj('石堡', 1008, 538, 'city', { size: 26, labelSize: 27, labelSide: 'right' }),
+      cityObj('雾港', 1106, 782, 'port', { size: 28, labelSize: 28, labelSide: 'right' }),
+      cityObj('银港', 576, 902, 'port', { size: 28, labelSize: 28, labelSide: 'left' }),
+      cityObj('风谷镇', 652, 794, 'city', { size: 24, labelSize: 25, labelSide: 'left' }),
+      cityObj('旧塔遗迹', 858, 884, 'ruin', { size: 25, labelSize: 23, color: '#5a615f', labelSide: 'below' }),
+      cityObj('青屿港', 334, 806, 'port', { size: 25, labelSize: 25, labelSide: 'below' }),
+      cityObj('晨星港', 1576, 480, 'port', { size: 28, labelSize: 27, labelSide: 'right' }),
+      cityObj('雪哨', 1840, 392, 'city', { size: 23, labelSize: 24, labelSide: 'right' }),
+      cityObj('赤砂城', 1492, 1180, 'city', { size: 27, labelSize: 27, color: '#4e514d', labelSide: 'below' }),
+      cityObj('礁堡', 1884, 790, 'ruin', { size: 21, labelSize: 21, color: '#59615f', labelSide: 'below' })
     ];
 
     humanObjects.push.apply(humanObjects, cities);
 
     /* ---- lettering ----------------------------------------------------- */
     const labels = [
-      labelObj('苍梧林海', 682, 604, 42, { color: '#2f4533', letterSpacing: 7, font: 'kai' }),
-      labelObj('霜脊山脉', 932, 408, 44, { color: '#2b392d', letterSpacing: 9, rotation: -13, font: 'kai' }),
-      labelObj('赤沙半岛', 1480, 1252, 37, { color: '#463c29', letterSpacing: 7, font: 'kai' }),
-      labelObj('雾隐群岛', 1806, 1042, 38, { color: '#2f463d', letterSpacing: 10, font: 'kai', opacity: 0.92 }),
-      labelObj('霜 脊 北 境', 1690, 292, 36, { color: '#304136', letterSpacing: 12, font: 'kai', opacity: 0.92 }),
-      labelObj('青 屿', 332, 864, 27, { color: '#3e4f3c', letterSpacing: 6, font: 'kai', opacity: 0.88 }),
-      labelObj('远 屿', 2144, 786, 26, { color: '#3e4f3c', letterSpacing: 7, font: 'kai', opacity: 0.84 }),
-      labelObj('寂 静 海', 318, 1190, 56, { color: '#325255', letterSpacing: 26, font: 'kai', italic: true, opacity: 0.9 }),
-      labelObj('北 境 冰 海', 1424, 170, 36, { color: '#36565b', letterSpacing: 20, font: 'kai', opacity: 0.84 }),
-      labelObj('回 响 湾', 1256, 682, 33, { color: '#36575b', letterSpacing: 14, font: 'kai', opacity: 0.82 }),
-      labelObj('镜 湖', 846, 730, 20, { color: '#315456', letterSpacing: 4, font: 'kai', opacity: 0.84 }),
-      labelObj('白 水 河', 640, 886, 19, { color: '#315255', letterSpacing: 3, font: 'kai', opacity: 0.8, rotation: -38 }),
-      labelObj('越过霜脊，便是永冬之地。', 1886, 576, 20, { color: '#484c3b', letterSpacing: 3, font: 'kai', opacity: 0.76, align: 'right' }),
-      labelObj('古图上，这片海被写作「世界尽头」', 2048, 1120, 19, { color: '#485241', letterSpacing: 3, font: 'kai', opacity: 0.68, align: 'right' }),
-      labelObj('沉 船 湾', 1012, 1248, 28, { color: '#36565a', letterSpacing: 12, font: 'kai', opacity: 0.66 })
+      labelObj('苍梧林海', 682, 604, 38, { color: '#385346', letterSpacing: 2, font: 'sans' }),
+      labelObj('霜脊山脉', 932, 408, 40, { color: '#344952', letterSpacing: 2, rotation: -12, font: 'sans' }),
+      labelObj('赤沙半岛', 1480, 1252, 34, { color: '#5b5141', letterSpacing: 2, font: 'sans' }),
+      labelObj('雾隐群岛', 1806, 1042, 34, { color: '#34505a', letterSpacing: 3, font: 'sans', opacity: 0.92 }),
+      labelObj('霜脊北境', 1690, 292, 33, { color: '#3a4e55', letterSpacing: 3, font: 'sans', opacity: 0.92 }),
+      labelObj('青屿', 332, 864, 24, { color: '#41585a', letterSpacing: 1, font: 'sans', opacity: 0.88 }),
+      labelObj('远屿', 2144, 786, 23, { color: '#41585a', letterSpacing: 1, font: 'sans', opacity: 0.84 }),
+      labelObj('寂静海', 318, 1190, 48, { color: '#466977', letterSpacing: 8, font: 'sans', opacity: 0.88 }),
+      labelObj('北境冰海', 1424, 170, 30, { color: '#466774', letterSpacing: 5, font: 'sans', opacity: 0.82 }),
+      labelObj('回响湾', 1256, 682, 27, { color: '#466874', letterSpacing: 4, font: 'sans', opacity: 0.82 }),
+      labelObj('镜湖', 846, 730, 17, { color: '#3f6674', letterSpacing: 1, font: 'sans', opacity: 0.84 }),
+      labelObj('白水河', 640, 886, 16, { color: '#3f6472', letterSpacing: 1, font: 'sans', opacity: 0.8, rotation: -38 }),
+      labelObj('永冻气候区', 1886, 576, 15, { color: '#68777c', letterSpacing: 1, font: 'sans', opacity: 0.55, align: 'right' }),
+      labelObj('测绘边界 · 雾区未探明', 2048, 1120, 14, { color: '#68777c', letterSpacing: 1, font: 'sans', opacity: 0.5, align: 'right' }),
+      labelObj('沉船湾', 1012, 1248, 24, { color: '#466974', letterSpacing: 4, font: 'sans', opacity: 0.62 })
     ];
 
     const layers = [

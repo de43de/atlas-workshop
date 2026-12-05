@@ -3,25 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#18231e">
-  <title>舆图志 · 世界地图绘制器</title>
+  <meta name="theme-color" content="#1e1e1e">
+  <title>Atlas Studio · 世界地图编辑器</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" data-icon="compass"></div>
+        <div class="brand-mark" data-icon="land"></div>
         <div class="brand-copy">
-          <strong>舆图志</strong>
-          <span>ATLAS WORKSHOP</span>
+          <strong>Atlas Studio</strong>
+          <span>WORLD MAP EDITOR</span>
         </div>
       </div>
 
-      <span class="top-sep"></span>
+      <nav class="menubar" id="menubar" aria-label="应用菜单">
+        <button class="menu-trigger" data-menu="file">文件</button>
+        <button class="menu-trigger" data-menu="edit">编辑</button>
+        <button class="menu-trigger" data-menu="layer">图层</button>
+        <button class="menu-trigger" data-menu="view">视图</button>
+        <button class="menu-trigger" data-menu="help">帮助</button>
+      </nav>
 
       <div class="doc-block">
         <div class="doc-title-line">
+          <span class="doc-tab-dot"></span>
           <input id="docTitle" class="doc-title" value="艾瑟兰大陆" maxlength="48"
                  spellcheck="false" aria-label="地图标题">
           <span id="saveDot" class="save-dot" title="正在自动保存"></span>
@@ -42,7 +49,6 @@
             <span data-icon="redo"></span>
           </button>
         </div>
-        <span class="top-sep short"></span>
         <div class="action-group">
           <button id="newBtn" class="icon-btn" title="新建空白地图" aria-label="新建">
             <span data-icon="file-plus"></span>
@@ -56,7 +62,7 @@
         </div>
         <button id="exportBtn" class="primary-btn">
           <span data-icon="image"></span>
-          <span>导出图片</span>
+          <span>导出</span>
         </button>
         <button id="helpBtn" class="icon-btn" title="使用指南 (?)" aria-label="使用指南">
           <span data-icon="help"></span>
@@ -67,120 +73,139 @@
       </div>
     </header>
 
+    <div class="optionsbar" id="optionsbar">
+      <div id="toolOptions" class="tool-options"></div>
+    </div>
+
     <div class="workspace">
       <nav id="toolRail" class="toolrail" aria-label="绘制工具"></nav>
 
-      <main id="stage" class="stage" data-tool="brush">
-        <canvas id="mapCanvas" class="map-canvas view"></canvas>
-        <canvas id="overlayCanvas" class="map-canvas overlay"></canvas>
+      <div class="center-stack">
+        <main id="stage" class="stage" data-tool="brush">
+          <canvas id="mapCanvas" class="map-canvas view"></canvas>
+          <canvas id="overlayCanvas" class="map-canvas overlay"></canvas>
 
-        <div id="toolOptions" class="tool-options"></div>
+          <div id="toolHint" class="tool-hint"></div>
+          <div id="toastHost" class="toast-host" aria-live="polite"></div>
 
-        <div class="zoom-hud canvas-hud">
-          <button id="zoomOut" class="hud-btn" title="缩小" aria-label="缩小">
-            <span data-icon="minus"></span>
-          </button>
-          <button id="zoomValue" class="zoom-value" title="点击适应画布">100%</button>
-          <button id="zoomIn" class="hud-btn" title="放大" aria-label="放大">
-            <span data-icon="plus"></span>
-          </button>
-          <span class="hud-sep"></span>
-          <button id="fitBtn" class="hud-btn" title="适应画布" aria-label="适应画布">
-            <span data-icon="fit"></span>
-          </button>
-        </div>
-
-        <div id="mapReadout" class="map-readout canvas-hud" aria-hidden="true">
-          <span class="coordinate-mark" data-icon="crosshair"></span>
-          <span id="readoutText">世界舆图 · 手绘稿</span>
-        </div>
-
-        <div id="toolHint" class="tool-hint"></div>
-        <div id="toastHost" class="toast-host" aria-live="polite"></div>
-
-        <div id="inlineEditor" class="inline-editor" hidden>
-          <div id="inlineLabel" class="inline-label">添加地名</div>
-          <input id="inlineInput" type="text" maxlength="60" autocomplete="off" spellcheck="false"
-                 placeholder="写下名称…">
-          <div class="inline-hint"><kbd>Enter</kbd> 确认 <span>·</span> <kbd>Esc</kbd> 取消</div>
-        </div>
-
-        <div id="loading" class="loading-screen">
-          <div class="loading-mark" data-icon="compass"></div>
-          <div class="loading-title">舆图志</div>
-          <div class="loading-sub">正在铺开羊皮纸…</div>
-        </div>
-      </main>
-
-      <aside id="sidebar" class="sidebar">
-        <div class="panel-head">
-          <div>
-            <div class="eyebrow">LAYER STACK</div>
-            <h2>图层面板</h2>
-          </div>
-          <button id="addLayerBtn" class="add-layer-btn">
-            <span data-icon="plus"></span>
-            <span>图层</span>
-          </button>
-        </div>
-
-        <div id="layerList" class="layer-list" role="list"></div>
-        <div id="layerProps" class="layer-props"></div>
-
-        <section class="map-settings">
-          <div class="section-head">
-            <span>底图与装饰</span>
-            <span class="section-mark">BASE MAP</span>
+          <div id="inlineEditor" class="inline-editor" hidden>
+            <div id="inlineLabel" class="inline-label">添加地名</div>
+            <input id="inlineInput" type="text" maxlength="60" autocomplete="off" spellcheck="false"
+                   placeholder="输入名称…">
+            <div class="inline-hint"><kbd>Enter</kbd> 确认 <span>·</span> <kbd>Esc</kbd> 取消</div>
           </div>
 
-          <div id="themeRow" class="theme-row" role="group" aria-label="底图风格">
-            <button class="theme-btn is-active" data-theme="moss" title="苔海青">
-              <span class="theme-swatch swatch-moss"></span>
-              <span>苔海青</span>
+          <div id="loading" class="loading-screen">
+            <div class="loading-mark" data-icon="land"></div>
+            <div class="loading-title">Atlas Studio</div>
+            <div class="loading-sub">正在加载编辑器…</div>
+          </div>
+        </main>
+
+        <footer class="statusbar">
+          <div class="status-cluster">
+            <button id="zoomOut" class="status-btn" title="缩小" aria-label="缩小">
+              <span data-icon="minus"></span>
             </button>
-            <button class="theme-btn" data-theme="parchment" title="古羊皮">
-              <span class="theme-swatch swatch-parchment"></span>
-              <span>古羊皮</span>
+            <button id="zoomValue" class="status-zoom-value" title="点击适应画布">100%</button>
+            <button id="zoomIn" class="status-btn" title="放大" aria-label="放大">
+              <span data-icon="plus"></span>
             </button>
-            <button class="theme-btn" data-theme="mist" title="晨雾蓝">
-              <span class="theme-swatch swatch-mist"></span>
-              <span>晨雾蓝</span>
+            <button id="fitBtn" class="status-btn" title="适应画布" aria-label="适应画布">
+              <span data-icon="fit"></span>
+            </button>
+            <span class="status-divider"></span>
+            <span class="status-text">2400 × 1500 px</span>
+          </div>
+          <div class="status-cluster">
+            <div id="mapReadout" class="status-coords" aria-hidden="true">
+              <span class="coordinate-mark" data-icon="crosshair"></span>
+              <span id="readoutText">就绪</span>
+            </div>
+            <span class="status-divider"></span>
+            <span id="layerCount" class="status-text">5 层</span>
+          </div>
+        </footer>
+      </div>
+
+      <aside id="sidebar" class="sidebar" data-panel="layers">
+        <div class="panel-header">
+          <div class="panel-tabs" role="tablist" aria-label="面板">
+            <button class="panel-tab is-active" data-panel-tab="layers" role="tab" aria-selected="true">图层</button>
+            <button class="panel-tab" data-panel-tab="map" role="tab" aria-selected="false">地图</button>
+          </div>
+          <div class="panel-header-actions">
+            <button id="addLayerBtn" class="add-layer-btn" title="新建图层" aria-label="新建图层">
+              <span data-icon="plus"></span>
             </button>
           </div>
+        </div>
 
-          <div class="switch-list">
-            <label class="switch-row">
-              <span class="switch-text"><span data-icon="grid"></span>经纬网格</span>
-              <input type="checkbox" id="gridToggle" checked>
-              <span class="switch"></span>
-            </label>
-            <label class="switch-row">
-              <span class="switch-text"><span data-icon="frame"></span>装饰边框</span>
-              <input type="checkbox" id="frameToggle" checked>
-              <span class="switch"></span>
-            </label>
-            <label class="switch-row">
-              <span class="switch-text"><span data-icon="compass"></span>罗盘与比例尺</span>
-              <input type="checkbox" id="compassToggle" checked>
-              <span class="switch"></span>
-            </label>
-          </div>
-        </section>
+        <div class="panel-page is-active" data-panel-page="layers">
+          <div id="layerProps" class="layer-props"></div>
+          <div id="layerList" class="layer-list" role="list"></div>
+        </div>
+
+        <div class="panel-page" data-panel-page="map" hidden>
+          <section class="map-settings">
+            <div class="panel-section-title">地图显示</div>
+
+            <div id="themeRow" class="theme-row" role="group" aria-label="底图风格">
+              <button class="theme-btn is-active" data-theme="moss" title="冷灰">
+                <span class="theme-swatch swatch-moss"></span>
+                <span>冷灰</span>
+              </button>
+              <button class="theme-btn" data-theme="mist" title="海蓝">
+                <span class="theme-swatch swatch-mist"></span>
+                <span>海蓝</span>
+              </button>
+              <button class="theme-btn" data-theme="parchment" title="浅白">
+                <span class="theme-swatch swatch-parchment"></span>
+                <span>浅白</span>
+              </button>
+            </div>
+
+            <div class="switch-list">
+              <label class="switch-row">
+                <span class="switch-text"><span data-icon="grid"></span>经纬网格</span>
+                <input type="checkbox" id="gridToggle" checked>
+                <span class="switch"></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-text"><span data-icon="frame"></span>画布边框</span>
+                <input type="checkbox" id="frameToggle" checked>
+                <span class="switch"></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-text"><span data-icon="compass"></span>指北与比例尺</span>
+                <input type="checkbox" id="compassToggle" checked>
+                <span class="switch"></span>
+              </label>
+            </div>
+
+            <p class="settings-note">地图始终以 2400 × 1500 像素保存。使用「导出」生成 PNG。</p>
+          </section>
+        </div>
 
         <div class="sidebar-foot">
-          <span>双击图层名称可重命名</span>
-          <span id="layerCount">5 层</span>
+          <span>双击图层名称重命名</span>
+          <span>拖动调整顺序</span>
         </div>
       </aside>
     </div>
   </div>
 
+  <div id="menuPopover" class="menu-popover" hidden></div>
   <div id="layerPopover" class="popover" hidden></div>
 
   <div id="modalBackdrop" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-ornament"><span></span><i data-icon="compass"></i><span></span></div>
-      <h3 id="modalTitle">标题</h3>
+      <div class="modal-header">
+        <h3 id="modalTitle">标题</h3>
+        <button id="modalClose" class="modal-close" aria-label="关闭">
+          <span data-icon="close"></span>
+        </button>
+      </div>
       <div id="modalBody" class="modal-body"></div>
       <div id="modalActions" class="modal-actions"></div>
     </div>
