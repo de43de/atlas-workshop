@@ -2,6 +2,9 @@
 
 一个完全在本地运行的「世界观地图」手绘工作台。用图层收纳海岸、山川、森林、河流、城邦与地名，像整理世界设定一样整理一张地图。
 
+**在线体验**：[de43de.github.io/atlas-workshop](https://de43de.github.io/atlas-workshop/)  
+**GitHub 仓库**：[de43de/atlas-workshop](https://github.com/de43de/atlas-workshop)
+
 ![界面预览](preview.png)
 
 ## 打开方式
